@@ -65,7 +65,7 @@ async function fetchGoldRate(locale) {
   try {
     const response = await fetch(buildLocalizedUrl(`${process.env.NEXT_PUBLIC_BACKEND_URL}/api/web/gold-rate`, locale), {
       cache: "force-cache",
-      next: { revalidate: 600 },
+      next: { revalidate: 60 },
       headers: {
         "Content-Type": "application/json",
       },
@@ -463,7 +463,7 @@ export default async function GoldLoan() {
       <Script
         id="schema-gold-loan"
         type="application/ld+json"
-        strategy="beforeInteractive"
+        strategy="afterInteractive"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }}
       />
       <GoldLoanClient

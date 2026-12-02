@@ -1,6 +1,5 @@
 "use client";
 import dynamic from "next/dynamic";
-import { useMediaQuery } from "@react-hook/media-query";
 import LazySection from "../components/common/LazySection";
 const AwardHighlightBox = dynamic(
   () => import("@/components/features/award/AwardHighlightBox"),
@@ -114,7 +113,6 @@ const MobWelcomeModal = dynamic(
   () => import("../components/common/MobWelcomeModal"),
   { ssr: false },
 );
-// import MobWelcomeModal from "../components/common/MobWelcomeModal";
 
 export default function Home({
   initialData,
@@ -124,18 +122,10 @@ export default function Home({
   goldRate,
   initialIsMobile,
 }) {
-  // const isMobile = useMediaQuery("only screen and (max-width: 768px)");
-
-  // Use media query for client-side viewport detection
-  const isMobileViewport = useMediaQuery("only screen and (max-width: 768px)");
-  // Combine server-side and client-side detection (client takes precedence after hydration)
-  const isMobile =
-    typeof window !== "undefined" ? isMobileViewport : initialIsMobile;
+  const isMobile = initialIsMobile;
 
   return (
     <>
-      {/* welcome contents*/}
-
       {isMobile ? (
         <MobWelcomeModal
           banner={banner}
@@ -231,7 +221,7 @@ export default function Home({
         )}
       </LazySection>
 
-      <LazySection placeholderClassName={SECTION_HEIGHT.awards}>
+      {!isMobile && (
         <section className="w-full pb-[20px] md:pb-[70px] sm:pb-[30px] lg:pb-[60px] overflow-hidden">
           <div className="container">
             <div className="sm:block hidden">
@@ -248,7 +238,7 @@ export default function Home({
             </div>
           </div>
         </section>
-      </LazySection>
+      )}
 
       <LazySection placeholderClassName={SECTION_HEIGHT.latestUpdates}>
         {isMobile ? (

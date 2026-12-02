@@ -13,7 +13,7 @@ async function fetchData(locale) {
   try {
     const response = await fetch(buildLocalizedUrl(`${process.env.NEXT_PUBLIC_BACKEND_URL}/api/web/loan-against-property`, locale), {
       cache: "force-cache",
-      next: { revalidate: 600 },
+      next: { revalidate: 60 },
     });
     const result = await response.json();
     const cdData = result.data;
@@ -38,7 +38,7 @@ async function getMetaData(locale) {
   try {
     const response = await fetch(buildLocalizedUrl(`${process.env.NEXT_PUBLIC_BACKEND_URL}/api/web/meta?page=lap`, locale), {
       // cache: "force-cache",
-      // next: { revalidate: 600 },
+      // next: { revalidate: 60 },
     });
     const result = await response.json();
     const meta = result?.data;
@@ -54,7 +54,7 @@ async function getMetaData(locale) {
           description: meta?.og_description || meta?.meta_description || defaultMeta.description,
           images: meta?.og_image ? [{ url: meta.og_image, width: 1200, height: 630 }] : [],
           type: "website",
-          url: `${process.env.NEXT_PUBLIC_SITE_URL}/management-team`,
+          url: `${process.env.NEXT_PUBLIC_SITE_URL}/loan-against-property`,
         },
         twitter: {
           card: "summary_large_image",
@@ -337,7 +337,7 @@ export default async function Services() {
       <Script
         id="schema-loan-against-property"
         type="application/ld+json"
-        strategy="beforeInteractive"
+        strategy="afterInteractive"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }}
       />
       <LAPClient
@@ -345,7 +345,7 @@ export default async function Services() {
         benfits={benfits}
         faqs={faqs}
         products={products}
-        initialIsMobile={false} // Assuming you want to handle mobile detection client-side
+        initialIsMobile={isMobile}
       />
     </>
   );

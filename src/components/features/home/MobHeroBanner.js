@@ -3,15 +3,11 @@ import HeroBannerEnquiry from "./HeroBannerEnquiry";
 import { useCallback, useRef } from "react";
 import Image from "next/image";
 import MobHomeMarquee from "../../features/home/MobHomeMarquee";
-import { renderHtml } from "@/lib/utils/htmlParser";
+import { renderHtml, hasVisibleText } from "@/lib/utils/htmlParser";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { EffectFade, Pagination, Autoplay } from "swiper/modules";
-import "swiper/css";
-import "swiper/css/pagination";
-import "swiper/css/effect-fade";
+import "@/styles/swiper.css";
 import Link from "next/link";
-
-import "./Home.css";
 
 // export const heroBanner = [
 //   {
@@ -34,7 +30,12 @@ import "./Home.css";
 //   },
 // ];
 
-export default function MobHeroBanner({ heroBanner, initialData, announcement, goldRate }) {
+export default function MobHeroBanner({
+  heroBanner,
+  initialData,
+  announcement,
+  goldRate,
+}) {
   const swiperRef = useRef(null);
   const videoRefs = useRef([]);
   const IMAGE_DELAY = 4000; // Default delay for images in ms
@@ -114,7 +115,10 @@ export default function MobHeroBanner({ heroBanner, initialData, announcement, g
           >
             {item?.media_type === "video" ? (
               <Link
-                href={item?.video_link || "https://www.youtube.com/watch?v=rdge4-9jtiI"}
+                href={
+                  item?.video_link ||
+                  "https://www.youtube.com/watch?v=rdge4-9jtiI"
+                }
                 aria-label={item?.image_alt_text || `Slide ${index + 1}`}
               >
                 <video
@@ -122,20 +126,40 @@ export default function MobHeroBanner({ heroBanner, initialData, announcement, g
                   autoPlay={index === 0}
                   muted
                   playsInline
-                  poster={item?.thumbnail ? `${process.env.NEXT_PUBLIC_BACKEND_URL}${item.thumbnail}` : undefined}
+                  poster={
+                    item?.thumbnail
+                      ? `${process.env.NEXT_PUBLIC_BACKEND_URL}${item.thumbnail}`
+                      : undefined
+                  }
                   preload={index === 0 ? "auto" : "metadata"}
-                  onLoadedMetadata={() => handleVideoLoadedMetadata(index, swiperRef.current)}
+                  onLoadedMetadata={() =>
+                    handleVideoLoadedMetadata(index, swiperRef.current)
+                  }
                   className="absolute inset-0 w-full h-full -z-2 object-cover"
                   aria-label={item.image_alt_text}
                 >
-                  <source src={item?.video_mobile ? `${process.env.NEXT_PUBLIC_BACKEND_URL}${item?.video_mobile}` : ""} type="video/mp4" />
+                  <source
+                    src={
+                      item?.video_mobile
+                        ? `${process.env.NEXT_PUBLIC_BACKEND_URL}${item?.video_mobile}`
+                        : ""
+                    }
+                    type="video/mp4"
+                  />
                   Your browser does not support the video tag.
                 </video>
               </Link>
             ) : (
-              <Link href={item?.button_link || "#"} aria-label={item?.image_alt_text || `Slide ${index + 1}`}>
+              <Link
+                href={item?.button_link || "#"}
+                aria-label={item?.image_alt_text || `Slide ${index + 1}`}
+              >
                 <Image
-                  src={item?.image_mobile ? `${process.env.NEXT_PUBLIC_BACKEND_URL}${item?.image_mobile}` : ""}
+                  src={
+                    item?.image_mobile
+                      ? `${process.env.NEXT_PUBLIC_BACKEND_URL}${item?.image_mobile}`
+                      : ""
+                  }
                   alt={item.image_alt_text}
                   fill
                   sizes="100vw"
@@ -147,9 +171,11 @@ export default function MobHeroBanner({ heroBanner, initialData, announcement, g
             )}
             <div className="container">
               <div className="max-w-full">
-                <h2 className="text-[28px] leading-[1.2] capitalize font-medium text-white mb-[10px] 4xs:mb-[15px] [&>span]:text-base2 [&>span]:font-bold">
-                  {item?.title ? renderHtml(item.title) : ""}
-                </h2>
+                {hasVisibleText(item?.title) && (
+                  <h2 className="text-[28px] leading-[1.2] capitalize font-medium text-white mb-[10px] 4xs:mb-[15px] [&>span]:text-base2 [&>span]:font-bold">
+                    {renderHtml(item.title)}
+                  </h2>
+                )}
                 {/* <Link href={item?.button_link} className="btn btn-base2 max-w-[130px]">
                   {item?.button_text}
                 </Link> */}
@@ -164,7 +190,7 @@ export default function MobHeroBanner({ heroBanner, initialData, announcement, g
         goldRateIcon={initialData?.pageContent?.gold_rate_icon}
         goldRate={goldRate}
       />
-      <HeroBannerEnquiry />
+      <HeroBannerEnquiry defaultOpen />
     </section>
   );
 }

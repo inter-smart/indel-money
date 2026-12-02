@@ -68,8 +68,6 @@
     "react-hot-toast": "^2.5.2",
     "react-leaflet": "^5.0.0",
     "react-leaflet-markercluster": "^5.0.0-rc.0",
-    "sass": "^1.83.1",
-    "sonner": "^2.0.4",
     "swiper": "^11.2.6",
     "tailwind-merge": "^3.0.2",
     "tailwindcss": "^4.0.9",
@@ -87,5 +85,12 @@
     "eslint-plugin-unused-imports": "^4.1.4",
     "lighthouse": "^12.7.1",
     "webpack-bundle-analyzer": "^4.10.2"
-  }
+  },
+  "browserslist": [
+    "chrome >= 91",
+    "edge >= 91",
+    "firefox >= 90",
+    "safari >= 15",
+    "not dead"
+  ]
 }

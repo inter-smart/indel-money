@@ -60,7 +60,7 @@ export default function DeskHeader({ headerData, locale }) {
       >
         <div className="container">
           <div className="flex items-center">
-            <div className="w-[60px] xl:w-[90px] 2xl:w-[120px] 3xl:w-[140px]">
+            <div className="w-[60px] xl:w-[90px] 2xl:w-[120px] 3xl:w-[140px] mr-1">
               <Link href="/" className="inline-block transition-transform duration-300 hover:scale-105">
                 <Image
                   src={header?.logo ? `${process.env.NEXT_PUBLIC_BACKEND_URL}${header?.logo}` : "/icons/logo_sm.svg"}
@@ -176,7 +176,7 @@ export default function DeskHeader({ headerData, locale }) {
                       </DropdownMenuTrigger>
                       <DropdownMenuContent className="bg-[#d2dff6] border-none">
                         <DropdownMenuLabel>
-                          <div className="text-header1">{header?.button_1_inner_title || "Payment Modes"}</div>
+                          <div className="text-header1 uppercase">{header?.button_1_inner_title || "Payment Modes"}</div>
                         </DropdownMenuLabel>
                         <DropdownMenuSeparator className="bg-black/20" />
                         {!modes || modes.length === 0 ? (
@@ -188,7 +188,7 @@ export default function DeskHeader({ headerData, locale }) {
                                 href={mode?.link || "/"}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="text-header1 hover:text-base2 px-2 py-1 block w-full"
+                                className="text-header1 hover:text-base2 uppercase px-2 py-1 block w-full"
                               >
                                 {mode?.title}
                               </Link>
