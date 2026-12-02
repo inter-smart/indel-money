@@ -38,16 +38,6 @@ const navigations = [
     ],
   },
   {
-    title: "Media",
-    links: [
-      { linkname: "News", href: "/news" },
-      { linkname: "Blog", href: "/blog" },
-      { linkname: "Image Gallery", href: "/gallery" },
-      { linkname: "Video Gallery", href: "/gallery?type=video&page=1" },
-      { linkname: "Celebrations", href: "/celebrations" },
-    ],
-  },
-  {
     title: "Policies",
     links: [
       { linkname: "Privacy Policy", href: "/privacy-policy" },
@@ -58,6 +48,16 @@ const navigations = [
       { linkname: "KYC Policy", href: "/kyc-policy" },
       { linkname: "Methodology and Valuation of Gold Collateral", href: "/methodology-and-valuation-of-gold-collateral" },
       { linkname: "Contest T&C", href: "/contest" },
+    ],
+  },
+   {
+    title: "Media",
+    links: [
+      { linkname: "News", href: "/news" },
+      { linkname: "Blog", href: "/blog" },
+      { linkname: "Image Gallery", href: "/gallery" },
+      { linkname: "Video Gallery", href: "/gallery?type=video&page=1" },
+      { linkname: "Celebrations", href: "/celebrations" },
     ],
   },
   {
@@ -87,18 +87,63 @@ function ContactBox({ href, src, title, alt }) {
 
 function ExternalLinkBtn({ btn1, btn1_link, btn2, btn2_link }) {
   return (
-    <div className="flex flex-wrap flex-col sm:flex-row gap-[10px] sm:gap-[10px] 2xl:gap-[15px] 3xl:gap-[20px]">
-      <div>
-        <a href={btn1_link ? btn1_link : "/"} target="_blank" className="btn btn-base1 w-[120px] sm:w-[100px] xl:w-[110px] 3xl:w-[160px]">
+    <div className="w-full flex flex-row sm:flex-col gap-[10px] 2xl:gap-[15px] 3xl:gap-[20px]">
+      <div className="flex-1 sm:w-full">
+        <a href={btn1_link ? btn1_link : "/"} target="_blank" rel="noopener noreferrer" className="btn btn-base1 w-full">
           {btn1 ? btn1 : "E Connect"}
         </a>
       </div>
-      <div>
-        <a href={btn2_link ? btn2_link : "/"} target="_blank" className="btn btn-base2 w-[120px] sm:w-[100px] xl:w-[110px] 3xl:w-[160px]">
+      <div className="flex-1 sm:w-full">
+        <a href={btn2_link ? btn2_link : "/"} target="_blank" rel="noopener noreferrer" className="btn btn-base2 w-full">
           {btn2 ? btn2 : "Indel Remit"}
         </a>
       </div>
     </div>
+  );
+}
+
+function QuickLinksExtras({ content }) {
+  return (
+    <>
+      <div className="w-full h-auto block mb-[15px] xl:mb-[15px]">
+        <div className="text-[14px] lg:text-[16px] 3xl:text-[20px] font-medium text-[#1b1b1b] flex gap-[10px] lg:gap-[15px] 3xl:gap-[20px] my-[10px] 3xl:my-[15px]">
+          <Image src={"/images/icon-ft-call.svg"} alt="call" width={16} height={16} className="w-[16px] h-auto aspect-1/1" />
+          <Link
+            href={content?.toll_free_num ? `tel:${content?.toll_free_num}` : "tel:18004253990"}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-base2 transition-color duration-300"
+          >
+            {content?.toll_free_num ? content?.toll_free_num : "1800 4253 990"}
+          </Link>
+        </div>
+        <div className="text-[14px] lg:text-[16px] 3xl:text-[20px] font-medium text-[#1b1b1b] flex gap-[10px] lg:gap-[15px] 3xl:gap-[20px] my-[10px] 3xl:my-[15px]">
+          <Image src="/images/icon-ft-email.svg" alt="mail" width={16} height={16} className="w-[16px] h-auto aspect-1/1" />
+          <Link
+            href={content?.email ? `mailto:${content?.email}` : "mailto:care@indelmoney.com"}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-base2 transition-color duration-300"
+          >
+            {content?.email ? content?.email : "care@indelmoney.com"}
+          </Link>
+        </div>
+      </div>
+      <div className="w-full h-auto block mb-[15px] xl:mb-[20px]">
+        <h4 className="text-[14px] lg:text-[16px] 3xl:text-[18px] leading-none font-medium text-black mb-[15px] 3xl:mb-[20px]">
+          {content?.news_letter_title ? content?.news_letter_title : "Subscribe to our newsletter"}
+        </h4>
+        <PlaceholdersAndVanishInputDemo />
+      </div>
+      <div className="w-full h-auto block">
+        <ExternalLinkBtn
+          btn1={content?.button_1_text}
+          btn1_link={content?.button_1_link}
+          btn2={content?.button_2_text}
+          btn2_link={content?.button_2_link}
+        />
+      </div>
+    </>
   );
 }
 
@@ -134,44 +179,56 @@ export default function Footer({ content, icons }) {
                   : "Indel Money Limited Office No. 301, Floor No. 3, Sai Arcade, N S Road, Mulund, West Mumbai - 400 080"}
               </div>
             </div>
-            <div className="w-full h-auto block mb-[15px] xl:mb-[15px]">
-              <div className="text-[14px] lg:text-[16px] 3xl:text-[20px] font-medium text-[#1b1b1b] flex gap-[10px] lg:gap-[15px] 3xl:gap-[20px] my-[10px] 3xl:my-[15px]">
-                <Image src={"/images/icon-ft-call.svg"} alt="call" width={16} height={16} className="w-[16px] h-auto aspect-1/1" />
-                <Link
-                  href={content?.toll_free_num ? `tel:${content?.toll_free_num}` : "tel:18004253990"}
+            {(content?.address_title_3 || content?.address_third) && (
+              <div className="w-full h-auto block mb-[10px] xl:mb-[15px]">
+                {content?.address_title_3 && <div className="text-footer1 mb-[10px] 2xl:mb-[15px]">{content?.address_title_3}</div>}
+                {content?.address_third && <div className="text-footer2 leading-[1.3] mb-[10px] sm:mb-[15px]">{content?.address_third}</div>}
+              </div>
+            )}
+            {(content?.grievance_phone || content?.grievance_email) && (
+              <div className="w-full h-auto block mb-[10px] xl:mb-[15px]">
+                {content?.grievance_phone && (
+                  <div className="text-[13px] lg:text-[14px] 3xl:text-[18px] font-medium text-[#1b1b1b] my-[4px] 3xl:my-[6px]">
+                    <Link
+                      href={`tel:${content.grievance_phone.replace(/\s+/g, "")}`}
+                      rel="noopener noreferrer"
+                      className="transition-color duration-300"
+                    >
+                      {content.grievance_phone}
+                    </Link>
+                  </div>
+                )}
+                {content?.grievance_email && (
+                  <div className="text-[13px] lg:text-[14px] 3xl:text-[18px] font-medium text-[#1b1b1b] my-[4px] 3xl:my-[6px]">
+                    <Link
+                      href={`mailto:${content.grievance_email}`}
+                      rel="noopener noreferrer"
+                      className="transition-color duration-300 break-all"
+                    >
+                      {content.grievance_email}
+                    </Link>
+                  </div>
+                )}
+              </div>
+            )}
+            {content?.document && (
+              <div className="w-full h-auto block mb-[10px] xl:mb-[15px]">
+                <a
+                  href={`${process.env.NEXT_PUBLIC_BACKEND_URL}${content?.document}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-base2 transition-color duration-300"
+                  download
+                  className="text-footer2 font-semibold! inline-flex items-center gap-[6px] underline underline-offset-[3px] hover:text-base2 transition-color duration-300"
                 >
-                  {content?.toll_free_num ? content?.toll_free_num : "1800 4253 990"}
-                </Link>
+                  Grievance Mechanism
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="w-[14px] h-[14px]" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="7 10 12 15 17 10" />
+                    <line x1="12" y1="15" x2="12" y2="3" />
+                  </svg>
+                </a>
               </div>
-              <div className="text-[14px] lg:text-[16px] 3xl:text-[20px] font-medium text-[#1b1b1b] flex gap-[10px] lg:gap-[15px] 3xl:gap-[20px] my-[10px] 3xl:my-[15px]">
-                <Image src="/images/icon-ft-email.svg" alt="mail" width={16} height={16} className="w-[16px] h-auto aspect-1/1" />
-                <Link
-                  href={content?.email ? `mailto:${content?.email}` : "mailto:care@indelmoney.com"}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-base2 transition-color duration-300"
-                >
-                  {content?.email ? content?.email : "care@indelmoney.com"}
-                </Link>
-              </div>
-            </div>
-            <div className="w-full h-auto block sm:mb-[15px] xl:mb-[20px]">
-              <h4 className="text-[14px] lg:text-[16px] 3xl:text-[18px] leading-none font-medium text-black mb-[15px] 3xl:mb-[20px]">
-                {content?.news_letter_title ? content?.news_letter_title : "Subscribe to our newsletter"}
-              </h4>
-              <PlaceholdersAndVanishInputDemo />
-            </div>
-            <div className="w-full h-auto hidden sm:block">
-              <ExternalLinkBtn
-                btn1={content?.button_1_text}
-                btn1_link={content?.button_1_link}
-                btn2={content?.button_2_text}
-                btn2_link={content?.button_2_link}
-              />
-            </div>
+            )}
           </div>
           <div className="w-full lg:w-7/10 py-[10px] lg:py-0 lg:px-[20px] xl:px-[30px] 3xl:px-[35px]">
             <div className="w-full h-auto columns-2 sm:columns-5">
@@ -192,18 +249,19 @@ export default function Footer({ content, icons }) {
                       </Link>
                     </div>
                   ))}
+                  {item.title === "Quick Links" && (
+                    <div className="hidden sm:block w-full">
+                      <QuickLinksExtras content={content} />
+                    </div>
+                  )}
                 </div>
               ))}
-              <div className="w-full h-auto block sm:hidden">
-                <ExternalLinkBtn
-                  btn1={content?.button_1_text}
-                  btn1_link={content?.button_1_link}
-                  btn2={content?.button_2_text}
-                  btn2_link={content?.button_2_link}
-                />
-              </div>
+            </div>
+            <div className="w-full h-auto block sm:hidden mt-[10px]">
+              <QuickLinksExtras content={content} />
             </div>
           </div>
+
         </div>
         <div
           className="w-full h-auto bg-[#c0dbff] rounded-[20px] sm:rounded-[15px] 3xl:rounded-[20px] p-[15px] 4xs:p-[20px] xs:p-[25px_25px]
