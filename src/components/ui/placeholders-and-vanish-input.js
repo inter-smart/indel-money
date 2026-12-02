@@ -189,14 +189,14 @@ export function PlaceholdersAndVanishInput({ type, placeholders }) {
   return (
     <form
       className={cn(
-        "w-full relative z-1 bg-white h-[35px] lg:h-[40px] 2xlh-[50px] rounded-[7px] overflow-hidden transition duration-300",
+        "w-full relative z-1 bg-white h-[35px] lg:h-[40px] 2xl:h-[50px] rounded-[7px] overflow-hidden transition duration-300",
         value && "bg-gray-50"
       )}
       onSubmit={handleSubmit}
     >
       <canvas
         className={cn(
-          "absolute pointer-events-none text-black transform scale-50 top-[20%] left-[15px] sm:left-5 origin-top-left filter invert dark:invert-0 pr-20",
+          "absolute pointer-events-none text-black transform scale-50 top-[20%] left-[15px] sm:left-5 origin-top-left filter invert dark:invert-0",
           !animating ? "opacity-0" : "opacity-100"
         )}
         ref={canvasRef}
@@ -212,14 +212,14 @@ export function PlaceholdersAndVanishInput({ type, placeholders }) {
         value={value}
         type={type}
         className={cn(
-          "text-[12px] lg:text-[14px] 3xl:text-[16px] w-full relative z-50 border-none bg-transparent text-black h-full focus:outline-none focus:ring-0 pl-[15px] sm:pl-4 lg:pl-5 pr-20",
+          "text-[12px] lg:text-[14px] 3xl:text-[16px] w-full relative z-50 border-none bg-transparent text-black h-full focus:outline-none focus:ring-0 pl-[15px] sm:pl-4 lg:pl-5 pr-[36px] lg:pr-[44px] 2xl:pr-[50px] text-ellipsis",
           animating && "text-transparent dark:text-transparent"
         )}
       />
       <button
         disabled={loading}
         type="submit"
-        className="w-[35px] lg:w-[40px] 2xlw-[50px] aspect-square absolute right-2 top-1/2 z-50 -translate-y-1/2 disabled:opacity-50 bg-white transition duration-200 flex items-center justify-center cursor-pointer"
+        className="w-[30px] lg:w-[34px] 2xl:w-[40px] aspect-square absolute right-1 lg:right-[6px] top-1/2 z-50 -translate-y-1/2 disabled:opacity-50 bg-white transition duration-200 flex items-center justify-center cursor-pointer"
       >
         <Image src="/images/icon-subscribe.svg" alt="subsribe" width={22} height={21} className="w-[15px] sm:w-[20px]" />
       </button>
@@ -244,7 +244,7 @@ export function PlaceholdersAndVanishInput({ type, placeholders }) {
                 duration: 0.3,
                 ease: "linear",
               }}
-              className="text-[12px] lg:text-[14px] 3xl:text-[16px] dark:text-zinc-500 font-normal text-black/5 pl-[15px] sm:pl-4 lg:pl-5 text-left w-[calc(100%-2rem)] truncate"
+              className="text-[12px] lg:text-[14px] 3xl:text-[16px] dark:text-zinc-500 font-normal text-black/5 pl-[15px] sm:pl-4 lg:pl-5 text-left w-full pr-[36px] lg:pr-[44px] 2xl:pr-[50px] truncate"
             >
               {placeholders[currentPlaceholder]}
             </motion.p>
