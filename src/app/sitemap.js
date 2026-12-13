@@ -61,6 +61,7 @@ const POLICY_SLUGS = [
   "kyc-policy",
   "methodology-and-valuation-of-gold-collateral",
   "contest",
+  "xmascontest",
 ];
 
 export default async function sitemap() {
