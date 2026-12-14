@@ -4,7 +4,11 @@ import { notFound } from "next/navigation";
 import { getServerLocale } from "@/lib/locale/getServerLocale";
 import { buildLocalizedUrl } from "@/lib/locale/localizedUrl";
 
-async function fetchData(type, locale) {
+// Public URL slug -> policy type stored in the backend
+const SLUG_TO_TYPE = { wishtree: "xmascontest" };
+
+async function fetchData(slug, locale) {
+  const type = SLUG_TO_TYPE[slug] ?? slug;
   try {
     const response = await fetch(buildLocalizedUrl(`${process.env.NEXT_PUBLIC_BACKEND_URL}/api/web/policies?type=${type}`, locale), {
       cache: "no-store", // Ensure fresh data
@@ -113,7 +117,7 @@ export default async function PolicyPage({ params }) {
 
   return (
     <>
-      <PrivacyPolicy content={content} type={slug} title={title} />
+      <PrivacyPolicy content={content} type={SLUG_TO_TYPE[slug] ?? slug} title={title} />
     </>
   );
 }

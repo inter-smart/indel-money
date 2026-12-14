@@ -1,5 +1,10 @@
 export default [
   {
+    source: "/xmascontest",
+    destination: "/wishtree",
+    permanent: true,
+  },
+  {
     source: "/apply-for-job",
     destination: "/career",
     permanent: true,

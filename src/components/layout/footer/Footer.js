@@ -48,7 +48,7 @@ const navigations = [
       { linkname: "KYC Policy", href: "/kyc-policy" },
       { linkname: "Methodology and Valuation of Gold Collateral", href: "/methodology-and-valuation-of-gold-collateral" },
       { linkname: "Contest T&C", href: "/contest" },
-      { linkname: "Xmas Contest T&C", href: "/xmascontest" },
+      { linkname: "Xmas Contest T&C", href: "/wishtree" },
     ],
   },
    {
