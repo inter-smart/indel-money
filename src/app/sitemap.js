@@ -1,3 +1,4 @@
+import { isIndexingAllowed } from "@/lib/indexing";
 import {
   getBlogEntries,
   getNewsEntries,
@@ -65,6 +66,8 @@ const POLICY_SLUGS = [
 ];
 
 export default async function sitemap() {
+  if (!isIndexingAllowed()) return [];
+
   const staticEntries = [...STATIC_ROUTES, ...POLICY_SLUGS].map((path) => ({
     url: path ? `${baseUrl}/${path}` : baseUrl,
     lastModified: new Date(),

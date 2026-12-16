@@ -121,6 +121,10 @@ const nextConfig = {
             key: "Referrer-Policy",
             value: "origin-when-cross-origin",
           },
+          // Indexing is on only when ALLOW_INDEXING === "true" (see src/lib/indexing.js)
+          ...(process.env.ALLOW_INDEXING === "true"
+            ? []
+            : [{ key: "X-Robots-Tag", value: "noindex, nofollow" }]),
         ],
       },
       {

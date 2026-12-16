@@ -9,6 +9,7 @@ import { GoogleAnalytics } from "@next/third-parties/google";
 import { getServerLocale } from "../lib/locale/getServerLocale";
 import { buildLocalizedUrl } from "../lib/locale/localizedUrl";
 import TopNavigation from "@/components/layout/floatButtons/topNavigation";
+import { isIndexingAllowed } from "@/lib/indexing";
 
 const montserrat = Montserrat({
   subsets: ["latin"],
@@ -33,6 +34,7 @@ export const metadata = {
   verification: {
     google: "jn0CklXpu_AaWbnMxezEgzKzUVV59B4fl955GETW2GU",
   },
+  ...(!isIndexingAllowed() && { robots: { index: false, follow: false } }),
 };
 
 export default async function RootLayout({ children }) {

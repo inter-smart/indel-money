@@ -34,3 +34,7 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Indexing control
+
+Search-engine indexing is controlled by the `ALLOW_INDEXING` env var. Only `ALLOW_INDEXING=true` enables it (robots.txt allow + sitemap). Unset or any other value emits `Disallow: /`, an empty sitemap, `noindex, nofollow` meta, and an `X-Robots-Tag` header. Set it to `true` in production only.
