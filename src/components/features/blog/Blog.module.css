@@ -234,3 +234,57 @@
         margin-bottom: 30px;
     }
 }
+
+/* Linked image with a centred play button. The wrapper takes over the float and
+   spacing of `.ckCntWrap img`, so the button stays centred on the image. */
+.ckCntWrap .playWrap {
+    position: relative;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.ckCntWrap .playWrap img {
+    display: block;
+    float: none;
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+}
+
+.ckCntWrap .playWrap .playIcon img {
+    height: 100%;
+    max-height: none;
+    border-radius: 0;
+}
+
+@media (max-width: 640px) {
+    .ckCntWrap .playWrap {
+        margin: 20px 0;
+    }
+}
+
+@media (min-width: 640px) {
+    .ckCntWrap .playWrap {
+        float: right;
+        width: 50%;
+        margin: 0 0 15px 15px;
+    }
+}
+
+@media (min-width: 768px) {
+    .ckCntWrap .playWrap {
+        margin-left: 20px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .ckCntWrap .playWrap {
+        margin: 0 0 30px 30px;
+    }
+}
+
+@media (min-width: 1536px) {
+    .ckCntWrap .playWrap {
+        margin: 0 0 50px 60px;
+    }
+}
