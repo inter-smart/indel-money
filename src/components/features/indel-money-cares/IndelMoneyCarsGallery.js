@@ -75,7 +75,7 @@ const IndelMoneyCarsGallery = ({ sliderItems = [] }) => {
       >
         {sliderItems?.map((slide, index) => (
           <SwiperSlide key={index} className="">
-            <div className="relative z-0 w-[90%] h-[380px] md:h-[400px] 2xl:h-[690px] xl:h-[480px] mx-auto overflow-hidden rounded-[20px] md:rounded-[35px]">
+            <div className="relative z-0 w-[90%] h-[260px] md:h-[400px] 2xl:h-[690px] xl:h-[480px] mx-auto overflow-hidden rounded-[20px] md:rounded-[35px]">
               <div className="group w-full h-full overflow-hidden">
                 <Image
                   src={slide?.image ? `${process.env.NEXT_PUBLIC_BACKEND_URL}${slide.image}` : "/images/indel-money-cars-1.jpg"}
@@ -85,8 +85,9 @@ const IndelMoneyCarsGallery = ({ sliderItems = [] }) => {
                   className="w-full h-full object-cover transition-transform duration-600 group-hover:scale-[1.05]"
                 />
               </div>
-              <div className="absolute z-1 bottom-0 left-0 block w-full bg-gradient-to-t from-black/80 to-transparent text-white rounded-[20px] xl:rounded-[35px] 2xl:p-[0_0_55px_65px] xl:p-[0_0_40px_40px] p-[0_0_30px_30px]">
-                <h2 className="2xl:text-[36px] xl:text-[24px] md:text-[22px] text-[16px] leading-[1.3] font-bold line-clamp-4 2xl:max-w-[874px] xl:max-w-[720px] md:max-w-[640px] xl:mb-[15px] mb-[10px] text-white">
+              <div className="absolute inset-0 pointer-events-none bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
+              <div className="absolute z-1 bottom-0 left-0 block w-full text-white rounded-[20px] xl:rounded-[35px] 2xl:p-[0_0_55px_65px] xl:p-[0_0_40px_40px] p-[0_0_30px_30px]">
+                <h2 className="text-[12px] 2xl:text-[14px] 3xl:text-[18px] leading-[1.3] font-bold line-clamp-4 2xl:max-w-[874px] xl:max-w-[720px] md:max-w-[640px] xl:mb-[15px] mb-[10px] text-white [&_*]:!text-white [&_*]:!font-bold [&_*]:![font-size:inherit]">
                   {slide?.description ? renderHtml(slide.description) : ""}
                 </h2>
                 {slide?.event_date && (
