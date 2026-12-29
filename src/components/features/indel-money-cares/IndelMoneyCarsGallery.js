@@ -1,5 +1,5 @@
 "use client";
-import React from "react";
+import React, { useState } from "react";
 import Image from "next/image";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { EffectCoverflow } from "swiper/modules";
@@ -31,6 +31,8 @@ import { renderHtml } from "@/lib/utils/htmlParser";
 const MIN_LOOP_SLIDES = 6;
 
 const IndelMoneyCarsGallery = ({ sliderItems }) => {
+  const [swiper, setSwiper] = useState(null);
+  const [activeIndex, setActiveIndex] = useState(0);
   const items = sliderItems ?? [];
   const slides =
     items.length > 1
@@ -40,10 +42,22 @@ const IndelMoneyCarsGallery = ({ sliderItems }) => {
         ).flat()
       : items;
 
+  // Dots stand for the original items, so go to the nearest copy of the chosen one.
+  const goToItem = (target) => {
+    if (!swiper) return;
+    let diff = (target - activeIndex + items.length) % items.length;
+    if (diff > items.length / 2) diff -= items.length;
+    swiper.slideToLoop(
+      (swiper.realIndex + diff + slides.length) % slides.length,
+    );
+  };
+
   return (
     <div className="relative w-[300px] md:w-[620px] lg:w-[820px] xl:w-[1000px] 2xl:w-[1300px] mx-auto">
       <Swiper
         modules={[EffectCoverflow]}
+        onSwiper={setSwiper}
+        onSlideChange={(s) => setActiveIndex(s.realIndex % items.length)}
         effect="coverflow"
         grabCursor={true}
         centeredSlides={true}
@@ -121,6 +135,27 @@ const IndelMoneyCarsGallery = ({ sliderItems }) => {
           </SwiperSlide>
         ))}
       </Swiper>
+
+      {items.length > 1 && (
+        <div className="flex flex-wrap items-center justify-center mt-[15px] 2xl:mt-[25px]">
+          {items.map((item, index) => (
+            <button
+              key={index}
+              type="button"
+              aria-label={`Go to slide ${index + 1}`}
+              aria-current={index === activeIndex}
+              onClick={() => goToItem(index)}
+              className="p-[4px] cursor-pointer"
+            >
+              <span
+                className={`block h-[8px] rounded-full transition-all duration-300 ${
+                  index === activeIndex ? "w-[24px] bg-base1" : "w-[8px] bg-[#d9d9d9]"
+                }`}
+              />
+            </button>
+          ))}
+        </div>
+      )}
     </div>
   );
 };
