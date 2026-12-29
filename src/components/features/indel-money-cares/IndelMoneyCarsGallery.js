@@ -2,7 +2,7 @@
 import React from "react";
 import Image from "next/image";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Autoplay, EffectCoverflow } from "swiper/modules";
+import { EffectCoverflow } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/effect-coverflow";
 import { formatPostDate } from "@/lib/utils";
@@ -43,7 +43,7 @@ const IndelMoneyCarsGallery = ({ sliderItems }) => {
   return (
     <div className="relative w-[300px] md:w-[620px] lg:w-[820px] xl:w-[1000px] 2xl:w-[1300px] mx-auto">
       <Swiper
-        modules={[Autoplay, EffectCoverflow]}
+        modules={[EffectCoverflow]}
         effect="coverflow"
         grabCursor={true}
         centeredSlides={true}
@@ -87,7 +87,6 @@ const IndelMoneyCarsGallery = ({ sliderItems }) => {
             },
           },
         }}
-        autoplay={{ delay: 3000, disableOnInteraction: false }}
         loop={slides.length > 1}
         className="w-full rounded-[20px] md:rounded-[35px]"
       >
