@@ -95,10 +95,10 @@ const postEnquiryData = async (enquiryData) => {
         <div
           className={`${
             open ? "max-sm:opacity-0" : "max-sm:opacity-100"
-          } text-sm1 leading-none [writing-mode:vertical-lr] rotate-[180deg] w-[30px] h-[80px] 3xl:w-[36px] 3xl:h-[120px] bg-[#c0dbff] cursor-pointer absolute top-0 right-full flex justify-center items-center rounded-br-[10px] rounded-tr-[10px] transition-opacity duration-300 hover:opacity-95`}
+          } text-sm1 leading-none [writing-mode:vertical-lr] rotate-[180deg] w-[30px] 3xl:w-[36px] py-1 px-2 xl:px-4 bg-[#c0dbff] cursor-pointer absolute top-0 right-full flex justify-center items-center rounded-br-[10px] rounded-tr-[10px] transition-opacity duration-300 hover:opacity-95`}
           onClick={() => setOpen(!open)}
         >
-          {open ? "Close" : "Open"}
+          {open ? "Close" : "Contact Us"}
           <Image
             src={"/images/enquiry-delmt.svg"}
             alt="enquiry"

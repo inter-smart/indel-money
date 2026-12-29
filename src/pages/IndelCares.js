@@ -44,7 +44,7 @@ export default function IndelMoneyCars({ content, slideItems, nonSlideItems, tot
       <section className="md:pb-[50px] pb-[25px]">
         <IndelMoneyCarsGallery sliderItems={slideItems} />
       </section>
-      <section className="w-full block 2xl:p-[80px_0_70px] lg:p-[40px_0_50px] sm:p-[30px_0_40px] p-[20px_0_25px] sm:mb-[0] mb-[50px] relative z-0 before:content-[''] before:absolute before:z-[-1] before:top-0 before:left-0 before:block before:w-full before:h-[100%] sm:before:h-[70%] before:bg-[rgba(212,230,255,0.6)] sm:before:bg-gradient-to-r sm:before:from-[rgba(243,0,0,0.00)] sm:before:to-[rgba(235,2,8,0.10)] before:pointer-events-none">
+      <section className="w-full block 2xl:p-[80px_0_70px] lg:p-[40px_0_50px] sm:p-[30px_0_40px] p-[20px_0_25px] sm:mb-[0] mb-[50px] relative z-0 before:content-[''] before:absolute before:z-[-1] before:top-0 before:left-0 before:block before:w-full before:h-[100%] sm:before:h-[95%] before:bg-[rgba(212,230,255,0.6)] sm:before:bg-gradient-to-r sm:before:from-[rgba(243,0,0,0.00)] sm:before:to-[rgba(235,2,8,0.10)] before:pointer-events-none">
         <div className="container">
           <h2
             className="text-title1 2xl:mb-[40px] xl:mb-[30px] mb-[20px] [&>span]:text-base2 [&>span]:font-bold"

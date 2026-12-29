@@ -26,7 +26,20 @@ import { renderHtml } from "@/lib/utils/htmlParser";
 //     },
 // ];
 
-const IndelMoneyCarsGallery = ({ sliderItems = [] }) => {
+// Swiper's loop mode needs spare slides on both sides of the centred one.
+// With too few, it cannot rearrange them and the slider moves the wrong way.
+const MIN_LOOP_SLIDES = 6;
+
+const IndelMoneyCarsGallery = ({ sliderItems }) => {
+  const items = sliderItems ?? [];
+  const slides =
+    items.length > 1
+      ? Array.from(
+          { length: Math.ceil(MIN_LOOP_SLIDES / items.length) },
+          () => items,
+        ).flat()
+      : items;
+
   return (
     <div className="relative w-[300px] md:w-[620px] lg:w-[820px] xl:w-[1000px] 2xl:w-[1300px] mx-auto">
       <Swiper
@@ -42,6 +55,7 @@ const IndelMoneyCarsGallery = ({ sliderItems = [] }) => {
           modifier: 1,
           slideShadows: false,
         }}
+        // touchRatio (slider width / 300px) makes a desktop drag travel as far as a mobile swipe.
         breakpoints={{
           640: {
             coverflowEffect: {
@@ -49,36 +63,44 @@ const IndelMoneyCarsGallery = ({ sliderItems = [] }) => {
             },
           },
           768: {
+            touchRatio: 2.1,
             coverflowEffect: {
               stretch: 560,
             },
           },
           1024: {
+            touchRatio: 2.7,
             coverflowEffect: {
               stretch: 730,
             },
           },
           1280: {
+            touchRatio: 3.3,
             coverflowEffect: {
               stretch: 890,
             },
           },
           1536: {
+            touchRatio: 4.3,
             coverflowEffect: {
               stretch: 1170,
             },
           },
         }}
-        autoplay={{ delay: 100000000000000 }}
-        loop={true}
+        autoplay={{ delay: 3000, disableOnInteraction: false }}
+        loop={slides.length > 1}
         className="w-full rounded-[20px] md:rounded-[35px]"
       >
-        {sliderItems?.map((slide, index) => (
+        {slides.map((slide, index) => (
           <SwiperSlide key={index} className="">
             <div className="relative z-0 w-[90%] h-[260px] md:h-[400px] 2xl:h-[690px] xl:h-[480px] mx-auto overflow-hidden rounded-[20px] md:rounded-[35px]">
               <div className="group w-full h-full overflow-hidden">
                 <Image
-                  src={slide?.image ? `${process.env.NEXT_PUBLIC_BACKEND_URL}${slide.image}` : "/images/indel-money-cars-1.jpg"}
+                  src={
+                    slide?.image
+                      ? `${process.env.NEXT_PUBLIC_BACKEND_URL}${slide.image}`
+                      : "/images/indel-money-cars-1.jpg"
+                  }
                   alt={slide?.image_alt ? slide.image_alt : "news-1"}
                   width={1230}
                   height={690}
