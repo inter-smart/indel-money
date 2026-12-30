@@ -1,6 +1,7 @@
 import PageBreadcrumb from "@/components/common/PageBreadcrumb";
-import parse, { domToReact } from "html-react-parser";
+import parse, { domToReact, htmlToDOM } from "html-react-parser";
 import React from "react";
+import HeroBannerEnquiry from "@/components/features/home/HeroBannerEnquiry";
 
 function formatSlugToTitle(slug) {
   const title = slug
@@ -50,8 +51,34 @@ const options = {
   },
 };
 
+function findImage(nodes) {
+  for (const node of nodes) {
+    if (node.name === "img") return node;
+    const found = node.children && findImage(node.children);
+    if (found) return found;
+  }
+  return null;
+}
+
+// Takes the first image (with its wrapping link/paragraph) out of the content,
+// so the enquiry form can slide over it
+function splitBanner(html) {
+  const nodes = htmlToDOM(html);
+  let banner = findImage(nodes);
+  if (!banner) return { banner: null, body: nodes };
+
+  while (banner.parent?.name === "a" || banner.parent?.name === "p") banner = banner.parent;
+  const siblings = banner.parent ? banner.parent.children : nodes;
+  siblings.splice(siblings.indexOf(banner), 1);
+
+  return { banner, body: nodes };
+}
+
 export default function PrivacyPolicy({ content, type, title }) {
   const heading = title?.trim() ? `<span>${title.trim()}</span>` : type ? formatSlugToTitle(type) : "";
+
+  const isContest = type === "contest";
+  const { banner, body } = isContest && content ? splitBanner(content) : {};
 
   return (
     <section className="w-full pt-[30px] pb-[20px] 2xl:pt-[50px]  2xl:pb-[70px] md:pb-[40px] sm:pt-[30px] sm:pb-[30px] cmnContent">
@@ -62,7 +89,15 @@ export default function PrivacyPolicy({ content, type, title }) {
           </h1>
           <PageBreadcrumb />
         </div>
-        <div className="policyBody">{content ? parse(content) : ""}</div>
+        {banner && (
+          <div className="w-full relative overflow-hidden mb-[20px]">
+            {/* image sizing stays on this inner box so it can't stretch the form's icons */}
+            <div className="[&_img]:w-full [&_img]:h-auto">{domToReact([banner], options)}</div>
+            <HeroBannerEnquiry variant="contained" />
+          </div>
+        )}
+        {isContest && !banner && <HeroBannerEnquiry variant="inline" />}
+        <div className="policyBody">{body ? domToReact(body, options) : content ? parse(content) : ""}</div>
       </div>
     </section>
   );
